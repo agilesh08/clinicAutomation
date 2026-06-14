@@ -1,0 +1,103 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Staff {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  passwordHash String
+  role         String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([username])
+}
+
+model Patient {
+  id           String   @id @default(uuid())
+  fullName     String
+  age          Int
+  mobileNumber String   @unique
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  appointments  Appointment[]
+  telegramUsers TelegramUser[]
+
+  @@index([mobileNumber])
+}
+
+enum AppointmentStatus {
+  PENDING
+  ARRIVED
+  COMPLETED
+  NO_SHOW
+  CANCELLED
+}
+
+model Appointment {
+  id              String            @id @default(uuid())
+  appointmentId   String            @unique @db.VarChar(4) // 4-digit string
+  patientId       String
+  appointmentDate DateTime          @db.Date
+  appointmentTime String // Store time as string like "HH:MM"
+  reasonForVisit  String?           @db.Text
+  status          AppointmentStatus @default(PENDING)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  patient    Patient                @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  statusLogs AppointmentStatusLog[]
+
+  @@index([patientId])
+  @@index([appointmentDate])
+  @@index([status])
+  @@index([appointmentId])
+}
+
+model AppointmentStatusLog {
+  id            String             @id @default(uuid())
+  appointmentId String
+  oldStatus     AppointmentStatus?
+  newStatus     AppointmentStatus
+  changedAt     DateTime           @default(now())
+
+  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+
+  @@index([appointmentId])
+}
+
+model AppointmentSlot {
+  id          String   @id @default(uuid())
+  slotDate    DateTime @db.Date
+  slotTime    String
+  capacity    Int      @default(1)
+  bookedCount Int      @default(0)
+  isActive    Boolean  @default(true)
+  isArchived  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([slotDate])
+  @@index([isActive])
+  @@index([isArchived])
+}
+
+model TelegramUser {
+  id         String   @id @default(uuid())
+  telegramId String   @unique // chat ID
+  patientId  String
+  createdAt  DateTime @default(now())
+
+  patient    Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([telegramId])
+  @@index([patientId])
+}
