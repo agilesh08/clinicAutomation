@@ -18,12 +18,22 @@ export default function Login() {
     e.preventDefault();
     setError("");
     try {
+      console.log('[LOGIN] Attempting login...');
+      console.log('[LOGIN] API URL:', api.defaults.baseURL);
+      console.log('[LOGIN] Username:', username);
+      
       const response = await api.post("/auth/login", { username, password });
+      
+      console.log('[LOGIN] Response received:', { success: response.data.success });
+      
       if (response.data.success) {
+        console.log('[LOGIN] Login successful, storing token and redirecting...');
         login(response.data.token, response.data.staff);
         navigate("/");
       }
     } catch (err: any) {
+      console.error('[LOGIN] Login error:', err);
+      console.error('[LOGIN] Error response:', err.response?.data);
       setError(err.response?.data?.message || "Login failed");
     }
   };
