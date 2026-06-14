@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://clinicautomation.onrender.com/',
+  baseURL: 'https://clinicautomation-1.onrender.com/',
 });
 
 api.interceptors.request.use(
