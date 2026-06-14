@@ -23,9 +23,13 @@ router.get('/', (req: Request, res: Response) => {
  * @access  Public
  */
 router.get('/health', (req: Request, res: Response) => {
-  res.json({ status: 'ok' });
+  res.json({
+    success: true,
+    message: "Backend Running"
+  });
 });
 
+console.log('Auth routes mounted');
 router.use('/auth', authRoutes);
 router.use('/appointments', authenticateJWT, appointmentRoutes);
 router.use('/slots', authenticateJWT, slotRoutes);

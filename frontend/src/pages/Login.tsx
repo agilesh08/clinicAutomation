@@ -19,7 +19,7 @@ export default function Login() {
     setError("");
     try {
       console.log('[LOGIN] Attempting login...');
-      console.log('[LOGIN] API URL:', api.defaults.baseURL);
+      console.log('Login URL:', api.defaults.baseURL);
       console.log('[LOGIN] Username:', username);
       
       const response = await api.post("/auth/login", { username, password });

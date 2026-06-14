@@ -9,8 +9,8 @@ const JWT_SECRET = process.env.JWT_SECRET || 'your_fallback_secret_key';
 export class AuthController {
   async login(req: Request, res: Response) {
     try {
-      console.log('[AUTH] Login request received');
-      console.log('[AUTH] Request body:', { username: req.body.username, password: '***' });
+      console.log('Login Request Received');
+      console.log(req.body);
       
       const { username, password } = req.body;
 
