@@ -64,7 +64,7 @@ The backend is a Node.js Express server running on port `3000` (or dynamic `PORT
    * **Runtime:** `Node`
    * **Build Command:**
      ```bash
-     npm install && npm run build
+     npm install --production=false && npm run build
      ```
      *(This installs dependencies, generates the Prisma client, pushes database tables to your Supabase cloud DB, and builds the TypeScript server)*
    * **Start Command:**
