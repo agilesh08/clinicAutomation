@@ -118,6 +118,7 @@ The frontend is a React application built with Vite. We can host it on Vercel or
    * **Key:** `VITE_API_URL`
    * **Value:** `https://your-backend-url.onrender.com` *(Make sure to remove the trailing slash, e.g. `/` at the end)*
 5. Click **Deploy**. Vercel will compile the React app and deploy it instantly.
+   *(Note: The project includes `frontend/vercel.json` which automatically rewrites direct URL requests and page refreshes to `index.html` to prevent 404 errors on routes like `/login` or `/appointments`).*
 
 ### Option B: Render Static Site
 1. In the Render Dashboard, click **New +** and select **Static Site**.
